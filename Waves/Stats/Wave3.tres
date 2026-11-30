@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WaveData" format=3 uid="uid://dd1p0imccw33j"]
+
+[ext_resource type="Script" uid="uid://dxi2ewkiurpg7" path="res://Enemies/EnemyStats.cs" id="1_jsgus"]
+[ext_resource type="Script" uid="uid://ch4s0llks02c8" path="res://Waves/WaveData.cs" id="1_s04ww"]
+[ext_resource type="Resource" uid="uid://w7fcih4a1n0l" path="res://Enemies/Stats/BasicEnemyStats.tres" id="2_23dn4"]
+[ext_resource type="Resource" uid="uid://buewslchiqaja" path="res://Enemies/Stats/ToughEnemyStats.tres" id="3_54akk"]
+
+[resource]
+script = ExtResource("1_s04ww")
+EnemyTypes = Array[ExtResource("1_jsgus")]([ExtResource("2_23dn4"), ExtResource("3_54akk")])
+SpawnInterval = 1.5
+metadata/_custom_type_script = "uid://ch4s0llks02c8"

@@ -23,10 +23,12 @@ public partial class Lane : Node2D
         _barack.Destroyed += OnBarrackDestroyed;
     }
 
-    public Enemy SpawnEnemy(PackedScene enemyScene)
+    public Enemy SpawnEnemy(PackedScene enemyScene, EnemyStats stats)
     {
-        var enemy = enemyScene.Instantiate<Enemy>();
+            var enemy = enemyScene.Instantiate<Enemy>();
+        enemy.Stats = stats;
         AddChild(enemy);
+
         enemy.ReachedEnd += OnEnemyReachedEnd;
         enemy.GlobalPosition = SpawnPosition;
         enemy.StartMoving(EndPosition);

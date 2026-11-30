@@ -4,10 +4,15 @@
 [ext_resource type="Script" uid="uid://csrlihy1vw3dw" path="res://Levels/Level.cs" id="1_q1cbv"]
 [ext_resource type="PackedScene" uid="uid://cdmumed16d2e7" path="res://Enemies/Enemy.tscn" id="2_24c1m"]
 [ext_resource type="PackedScene" uid="uid://b7rhoxco0giya" path="res://Towers/RangedTower.tscn" id="3_wbw1h"]
+[ext_resource type="Script" uid="uid://bf3743djw1niw" path="res://Waves/WaveManager.cs" id="4_wbw1h"]
+[ext_resource type="Script" uid="uid://ch4s0llks02c8" path="res://Waves/WaveData.cs" id="5_286st"]
+[ext_resource type="Resource" uid="uid://bpbpuou02uiac" path="res://Waves/Stats/Wave0.tres" id="6_qc8g6"]
+[ext_resource type="Resource" uid="uid://b230q7d2sufw5" path="res://Waves/Stats/Wave2.tres" id="6_y3x56"]
+[ext_resource type="Resource" uid="uid://dlmreo226bo4a" path="res://Waves/Stats/Wave1.tres" id="7_ht8ui"]
+[ext_resource type="Resource" uid="uid://dd1p0imccw33j" path="res://Waves/Stats/Wave3.tres" id="7_qc8g6"]
 
 [node name="Level" type="Node2D" unique_id=1057485996]
 script = ExtResource("1_q1cbv")
-_enemyScene = ExtResource("2_24c1m")
 _rangedTowerScene = ExtResource("3_wbw1h")
 
 [node name="Lanes" type="Node2D" parent="." unique_id=23395312]
@@ -25,3 +30,13 @@ LaneIndex = 2
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=687822281]
 anchor_mode = 0
+
+[node name="WaveManager" type="Node2D" parent="." unique_id=1675141552]
+script = ExtResource("4_wbw1h")
+_waves = Array[ExtResource("5_286st")]([ExtResource("6_qc8g6"), ExtResource("7_ht8ui"), ExtResource("6_y3x56"), ExtResource("7_qc8g6")])
+_enemyScene = ExtResource("2_24c1m")
+
+[node name="SpawnTimer" type="Timer" parent="WaveManager" unique_id=281496075]
+
+[node name="DurationTimer" type="Timer" parent="WaveManager" unique_id=1466787397]
+one_shot = true

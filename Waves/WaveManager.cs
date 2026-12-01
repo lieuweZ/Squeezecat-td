@@ -7,6 +7,7 @@ public partial class WaveManager : Node
     [Signal] public delegate void WaveStartedEventHandler(int waveNumber);
     [Signal] public delegate void WaveClearedEventHandler(int waveNumber);
     [Signal] public delegate void AllWavesClearedEventHandler();
+    [Signal] public delegate void EnemyKilledEventHandler(int reward);
 
     [Export] private Array<WaveData> _waves = new();
     [Export] private PackedScene _enemyScene;
@@ -22,6 +23,8 @@ public partial class WaveManager : Node
 
     public bool CanStartWave =>
         !_isSpawning && _aliveEnemies == 0 && _waveIndex + 1 < _waves.Count;
+    public float SpawnTimeLeft => (float)_durationTimer.TimeLeft;
+    public float SpawnDuration => _spawnDuration;
 
     public override void _Ready()
     {
@@ -72,6 +75,7 @@ public partial class WaveManager : Node
 
         _aliveEnemies++;
         enemy.TreeExited += OnEnemyRemoved;
+        enemy.Died += OnEnemyDied;
     }
 
     private void StopSpawning()
@@ -92,4 +96,9 @@ public partial class WaveManager : Node
         if (_waveIndex + 1 >= _waves.Count)
             EmitSignal(SignalName.AllWavesCleared);
     }
+    private void OnEnemyDied(Enemy enemy)
+    {
+        EmitSignal(SignalName.EnemyKilled, enemy.Stats.Reward);
+    }
+    
 }

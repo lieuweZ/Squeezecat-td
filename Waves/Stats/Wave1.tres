@@ -7,5 +7,5 @@
 [resource]
 script = ExtResource("1_i8u5u")
 EnemyTypes = Array[ExtResource("1_2kdbe")]([ExtResource("2_ais1k")])
-SpawnInterval = 2.5
+SpawnInterval = 0.8
 metadata/_custom_type_script = "uid://ch4s0llks02c8"

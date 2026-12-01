@@ -7,18 +7,25 @@ public partial class Level : Node2D
 
 	[Export] private PackedScene _rangedTowerScene;
 	[Export] private int _destroyedBarracksToLose = 2;
+	[Export] private int _rangedTowerCost = 50;
+	[Export] private int _startingCoins = 150;
 
 	private Lane[] _lanes;
 	private WaveManager _waveManager;
 	private int _destroyedBarracks;
 	private bool _isGameOver;
+	private CurrencyManager _currency;
 
 	public override void _Ready()
 	{
 		_lanes = GetNode("Lanes").GetChildren().OfType<Lane>().ToArray();
 		_waveManager = GetNode<WaveManager>("WaveManager");
-
+		_currency = GetNode<CurrencyManager>("CurrencyManager");
+		GetNode<Hud>("Hud").Initialize(_currency, _waveManager);
+		
+		_currency.Initialize(_startingCoins);
 		_waveManager.Initialize(_lanes);
+		_waveManager.EnemyKilled += _currency.AddCoins;
 
 		foreach (Lane lane in _lanes)
 			lane.BarrackDestroyed += OnBarrackDestroyed;
@@ -53,7 +60,14 @@ public partial class Level : Node2D
 				if (!lane.ContainsPoint(mouse))
 					continue;
 
-				lane.PlaceRangedTower(_rangedTowerScene, mouse);
+				if (!_currency.CanAfford(_rangedTowerCost))
+				{
+					GD.Print("Not enough coins");
+					return;
+				}
+
+				if (lane.PlaceRangedTower(_rangedTowerScene, mouse) != null)
+					_currency.SpendCoins(_rangedTowerCost);
 				break;
 			}
 		}

@@ -10,6 +10,8 @@
 [ext_resource type="Resource" uid="uid://b230q7d2sufw5" path="res://Waves/Stats/Wave2.tres" id="6_y3x56"]
 [ext_resource type="Resource" uid="uid://dlmreo226bo4a" path="res://Waves/Stats/Wave1.tres" id="7_ht8ui"]
 [ext_resource type="Resource" uid="uid://dd1p0imccw33j" path="res://Waves/Stats/Wave3.tres" id="7_qc8g6"]
+[ext_resource type="Script" uid="uid://bv2xubr3pwjfa" path="res://Currency/CurrencyManager.cs" id="11_345ms"]
+[ext_resource type="PackedScene" uid="uid://b6bmpptixdkmx" path="res://Hud/Hud.tscn" id="12_rjnlo"]
 
 [node name="Level" type="Node2D" unique_id=1057485996]
 script = ExtResource("1_q1cbv")
@@ -18,14 +20,14 @@ _rangedTowerScene = ExtResource("3_wbw1h")
 [node name="Lanes" type="Node2D" parent="." unique_id=23395312]
 
 [node name="Lane0" parent="Lanes" unique_id=1430538051 instance=ExtResource("1_acdnu")]
-position = Vector2(0, 100)
+position = Vector2(0, 96)
 
 [node name="Lane1" parent="Lanes" unique_id=520979318 instance=ExtResource("1_acdnu")]
-position = Vector2(0, 200)
+position = Vector2(0, 192)
 LaneIndex = 1
 
 [node name="Lane2" parent="Lanes" unique_id=1559095183 instance=ExtResource("1_acdnu")]
-position = Vector2(0, 300)
+position = Vector2(0, 288)
 LaneIndex = 2
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=687822281]
@@ -40,3 +42,8 @@ _enemyScene = ExtResource("2_24c1m")
 
 [node name="DurationTimer" type="Timer" parent="WaveManager" unique_id=1466787397]
 one_shot = true
+
+[node name="CurrencyManager" type="Node2D" parent="." unique_id=236635930]
+script = ExtResource("11_345ms")
+
+[node name="Hud" parent="." unique_id=1399795446 instance=ExtResource("12_rjnlo")]

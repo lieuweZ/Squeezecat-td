@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://b6bmpptixdkmx"]
+
+[ext_resource type="Script" uid="uid://da7nvenljmhki" path="res://Hud/Hud.cs" id="1_5cftc"]
+
+[node name="Hud" type="CanvasLayer" unique_id=660577165]
+script = ExtResource("1_5cftc")
+
+[node name="Bar" type="Control" parent="." unique_id=967573179]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 556.0
+offset_top = 70.0
+offset_right = 885.0
+offset_bottom = 110.0
+
+[node name="CoinsLabel" type="Label" parent="Bar" unique_id=875506041]
+layout_mode = 0
+offset_left = 484.0
+offset_top = -43.0
+offset_right = 545.0
+offset_bottom = -20.0
+text = "Coins: 0"
+
+[node name="WaveLabel" type="Label" parent="Bar" unique_id=994160816]
+layout_mode = 0
+offset_left = 488.0
+offset_top = -16.0
+offset_right = 548.0
+offset_bottom = 7.0
+text = "Wave: 0"
+
+[node name="TimeBar" type="ProgressBar" parent="Bar" unique_id=417919353]
+custom_minimum_size = Vector2(200, 12)
+layout_mode = 0
+offset_left = -84.0
+offset_top = -39.0
+offset_right = 116.0
+offset_bottom = -27.0
+max_value = 1.0
+fill_mode = 1
+show_percentage = false
+
+[node name="TickTimer" type="Timer" parent="." unique_id=809865209]

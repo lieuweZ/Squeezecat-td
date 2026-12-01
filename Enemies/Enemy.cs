@@ -7,6 +7,8 @@ public partial class Enemy : Area2D, IDamageable
 
     [Export] public EnemyStats Stats { get; set; }
 
+    private const int TowerLayer = 3;
+
     private Sprite2D _sprite;
     private Health _health;
     private Tween _moveTween;
@@ -18,6 +20,9 @@ public partial class Enemy : Area2D, IDamageable
 
         _health.SetMax(Stats.MaxHealth);
         _health.Died += OnDied;
+
+        SetCollisionMaskValue(TowerLayer, true);
+        AreaEntered += OnAreaEntered;
 
         if (Stats.Texture != null)
             _sprite.Texture = Stats.Texture;
@@ -35,6 +40,12 @@ public partial class Enemy : Area2D, IDamageable
     public void TakeDamage(int amount)
     {
         _health.TakeDamage(amount);
+    }
+
+    private void OnAreaEntered(Area2D area)
+    {
+        if (area is RangedTower tower)
+            tower.QueueFree();
     }
 
     private void OnDied()
